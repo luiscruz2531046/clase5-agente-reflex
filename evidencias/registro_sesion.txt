@@ -1,0 +1,9 @@
+Agente reflex iniciado. Escribe 'salir' para terminar.
+Usuario: Hola
+Agente: Hola, soy un agente reflex simple. Puedes saludarme, pedirme la hora o despedirte.
+Usuario: que hora es
+Agente: La hora actual del sistema es 17:19.
+Usuario: puedes resolver una integral
+Agente: No reconozco esa intencion. Intenta con un saludo, una consulta de hora o una despedida.
+Usuario: nos vemos
+Agente: Hasta luego. Gracias por usar el agente reflex.

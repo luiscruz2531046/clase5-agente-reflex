@@ -1,0 +1,390 @@
+\documentclass[12pt,letterpaper]{article}
+
+% ==========================
+% PAQUETES
+% ==========================
+\usepackage[spanish]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{setspace}
+\usepackage{caption}
+\usepackage{array}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{fancyvrb}
+
+\geometry{margin=2.3cm}
+\onehalfspacing
+\graphicspath{{evidencias/}}
+
+% ==========================
+% CONFIGURACION DE CODIGO
+% ==========================
+\lstset{
+    language=Python,
+    basicstyle=\ttfamily\scriptsize,
+    keywordstyle=\color{blue},
+    commentstyle=\color{gray},
+    stringstyle=\color{red!70!black},
+    numbers=left,
+    numberstyle=\tiny,
+    aboveskip=4pt,
+    belowskip=4pt,
+    stepnumber=1,
+    numbersep=8pt,
+    frame=single,
+    breaklines=true,
+    tabsize=4,
+    captionpos=b,
+    showstringspaces=false,
+    literate={á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1 {ñ}{{\~n}}1 {Á}{{\'A}}1 {É}{{\'E}}1 {Í}{{\'I}}1 {Ó}{{\'O}}1 {Ú}{{\'U}}1 {Ñ}{{\~N}}1 {¿}{{?`}}1
+}
+
+% ==========================
+% AJUSTES COMPACTOS
+% ==========================
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlist[itemize]{topsep=2pt,itemsep=2pt}
+\setlist[enumerate]{topsep=2pt,itemsep=2pt}
+
+\captionsetup{font=small,labelfont=bf}
+\captionsetup[figure]{name=Captura}
+
+% ==========================
+% DATOS DEL ESTUDIANTE
+% ==========================
+\newcommand{\NombreAlumno}{Luis Demetrio Cruz Gonzalez}
+\newcommand{\Universidad}{Universidad Politecnica de Tulancingo}
+\newcommand{\Programa}{Maestria en Computacion Optica}
+\newcommand{\Correo}{luis.cruz2531046@upt.edu.mx}
+\newcommand{\Repositorio}{https://github.com/luiscruz2531046/clase5-agente-reflex}
+
+% ==========================
+% DATOS DEL DOCUMENTO
+% ==========================
+\title{\vspace{-1cm}\textbf{Actividad Clase 5: Resumen teorico y construccion de un agente reflex}}
+\author{\NombreAlumno\\[-1mm]
+\small \Universidad, \Programa\\[-1mm]
+\small \texttt{\Correo}}
+\date{}
+
+% ==========================
+% COMANDO PARA CAPTURAS
+% ==========================
+\newcommand{\InsertarCaptura}[3]{
+\begin{figure}[H]
+    \centering
+    \IfFileExists{#1}{
+        \includegraphics[width=#2\textwidth]{#1}
+    }{
+        \fbox{
+            \parbox{0.85\textwidth}{
+                \centering
+                \vspace{1cm}
+                Aqui va la captura: \texttt{\detokenize{#1}}\\
+                Guarda la imagen dentro de la carpeta \texttt{evidencias/} con ese nombre.
+                \vspace{1cm}
+            }
+        }
+    }
+    \caption{#3}
+\end{figure}
+}
+
+\begin{document}
+
+\maketitle
+
+% =========================================================
+\section{Resumen teorico}
+% =========================================================
+
+En esta clase se reviso como puede interactuar una persona con un modelo y como, a partir de esa idea, se puede construir un agente sencillo. La idea principal es que no todos los sistemas que usan inteligencia artificial tienen el mismo nivel de autonomia. Algunos solo responden de forma directa y otros pueden tomar decisiones, usar herramientas o actuar durante varios pasos.
+
+Existen cuatro formas principales de interaccion con un modelo. La primera es la \textbf{interaccion directa}, donde el usuario escribe una pregunta y el modelo responde sin intermediarios. La segunda es la interaccion mediante un \textbf{proxy}, donde existe una capa intermedia que recibe la peticion, la adapta y despues la manda al modelo. La tercera forma es el \textbf{asistente}, que ya tiene una funcion mas clara, puede seguir instrucciones del usuario y ayudar en tareas especificas. La cuarta es el \textbf{agente autonomo}, que no solo responde, sino que tambien puede analizar una meta, decidir acciones y usar herramientas para avanzar.
+
+Tambien se explico la diferencia entre un \textbf{script fijo} y un \textbf{agente con capacidad de decision}. Un script fijo ejecuta siempre los mismos pasos, sin importar mucho la situacion. Por ejemplo, si un programa solo imprime una respuesta ya escrita, no esta decidiendo realmente. En cambio, un agente revisa la entrada, identifica que tipo de situacion tiene enfrente y elige una respuesta o accion. Aunque sea una decision sencilla, ya existe una separacion entre recibir informacion, procesarla y actuar.
+
+Los componentes principales de un agente son la percepcion, la decision y la accion. La \textbf{percepcion} es la parte donde el agente recibe la informacion del usuario o del entorno. La \textbf{decision} es donde clasifica o interpreta esa informacion. La \textbf{accion} es la respuesta o tarea que realiza despues de decidir. En agentes mas avanzados tambien pueden existir memoria, herramientas, planeacion y reflexion, pero en un agente reflex simple estos elementos no son necesarios.
+
+Un agente simple y sin estado es un agente que no guarda memoria entre turnos. Cada mensaje se analiza como si fuera independiente. Esto lo hace facil de programar y entender, pero tambien lo limita bastante. Si el usuario escribe algo que depende de una frase anterior, el agente no podra entenderlo porque no recuerda el contexto.
+
+El \textbf{agente reflex} funciona mediante reglas. Observa la entrada del usuario, la compara con condiciones y decide una respuesta. En Python esto se puede implementar con estructuras \texttt{if}, \texttt{elif} y \texttt{else}. Por ejemplo, si la entrada contiene la palabra ``hola'', el agente responde con un saludo. Si contiene la palabra ``hora'', responde con la hora del sistema. Si contiene ``adios'', se despide. Si no reconoce nada, usa una respuesta por defecto.
+
+La principal fortaleza de un agente basado en reglas es que es claro, rapido y facil de probar. Tambien es predecible, porque ante la misma entrada normalmente dara la misma respuesta. Esto ayuda cuando se quiere explicar el funcionamiento paso a paso. Sin embargo, su limitacion es que solo entiende lo que esta contemplado en las reglas. Si el usuario escribe algo diferente, aunque tenga sentido para una persona, el agente puede no reconocerlo.
+
+La estructura minima de este tipo de agente se puede resumir en tres etapas: \textbf{percibir, decidir y actuar}. Separar estas etapas en funciones diferentes es importante porque el codigo queda mas ordenado. Ademas, permite probar cada parte por separado. Si el agente falla, se puede revisar si el problema esta en la normalizacion de la entrada, en la clasificacion de la intencion o en la respuesta generada.
+
+Esta estructura tambien se relaciona con el ciclo \textbf{PRAR}. Primero el agente percibe la entrada del usuario. Despues razona o decide mediante reglas. Luego actua generando una respuesta. Finalmente, en agentes mas completos podria revisar el resultado o prepararse para otra iteracion. En este caso, como el agente es reflex y sin memoria, el ciclo se cumple de forma muy sencilla.
+
+Por ultimo, el grado de autonomia de un agente determinista y sin memoria es bajo. El agente puede tomar una decision simple entre varias opciones, pero no aprende, no planea, no recuerda y no reflexiona. Por eso se encuentra en el extremo bajo del espectro de autonomia. Es util para demostrar conceptos basicos, pero no para resolver conversaciones complejas.
+
+% =========================================================
+\section{Actividad practica: agente reflex en Python}
+% =========================================================
+
+\subsection{Descripcion breve del agente}
+
+Para la parte practica se desarrollo un agente reflex llamado \texttt{SimpleAgent}. El programa analiza la entrada del usuario desde consola y responde mediante frases predeterminadas. El agente reconoce como minimo las siguientes intenciones:
+
+\begin{itemize}
+    \item \textbf{Saludo}: cuando el usuario escribe frases como ``hola'' o ``buenos dias''.
+    \item \textbf{Consulta de hora}: cuando el usuario pregunta por la hora actual.
+    \item \textbf{Despedida}: cuando el usuario escribe ``adios'', ``nos vemos'', ``salir'' o una frase parecida.
+    \item \textbf{Entrada desconocida}: cuando el mensaje no coincide con las reglas anteriores.
+\end{itemize}
+
+El agente no usa un modelo de lenguaje ni una API externa. Solo utiliza reglas fijas, por lo que su comportamiento es determinista y facil de explicar.
+
+\subsection{Etapas de percibir, decidir y actuar}
+
+La etapa de \textbf{percibir} ocurre en el metodo \texttt{percibir}. Ahi el agente recibe el texto del usuario, lo convierte a minusculas, elimina acentos y quita espacios extra.
+
+La etapa de \textbf{decidir} ocurre en el metodo \texttt{decidir}. En esa parte se usan reglas \texttt{if/elif/else} para clasificar la intencion del usuario.
+
+La etapa de \textbf{actuar} ocurre en el metodo \texttt{actuar}. Ahi el agente genera la respuesta final segun la intencion detectada.
+
+% =========================================================
+\section{Fragmentos principales del codigo}
+% =========================================================
+
+\subsection{Clase SimpleAgent y normalizacion de entrada}
+
+\begin{lstlisting}[caption={Metodo percibir del agente reflex}]
+class SimpleAgent:
+    def percibir(self, entrada_usuario: str) -> str:
+        if not isinstance(entrada_usuario, str):
+            raise TypeError("La entrada debe ser una cadena de texto.")
+
+        texto = entrada_usuario.strip().lower()
+        texto = unicodedata.normalize("NFD", texto)
+        texto = "".join(
+            caracter for caracter in texto
+            if unicodedata.category(caracter) != "Mn"
+        )
+        texto = re.sub(r"\s+", " ", texto)
+        return texto
+\end{lstlisting}
+
+Este fragmento representa la percepcion. Su funcion es preparar la entrada para que las reglas sean mas faciles de aplicar. Por ejemplo, convierte ``HOLA'' en ``hola'' y ``que hora es'' con acento en una forma mas simple de comparar.
+
+\subsection{Clasificacion de intenciones}
+
+\begin{lstlisting}[caption={Metodo decidir con reglas if/elif/else}]
+def decidir(self, percepcion: str) -> str:
+    if not percepcion:
+        return "desconocida"
+
+    if any(palabra in percepcion for palabra in ["hola", "buenos dias", "buenas tardes", "buenas noches", "hey"]):
+        return "saludo"
+    elif any(frase in percepcion for frase in ["hora", "que hora es", "dime la hora", "hora actual"]):
+        return "consulta_hora"
+    elif any(palabra in percepcion for palabra in ["adios", "hasta luego", "nos vemos", "salir", "bye"]):
+        return "despedida"
+    else:
+        return "desconocida"
+\end{lstlisting}
+
+Aqui ocurre la decision del agente. No hay aprendizaje ni razonamiento complejo. El agente solamente compara el texto normalizado con palabras o frases clave.
+
+\subsection{Generacion de respuesta}
+
+\begin{lstlisting}[caption={Metodo actuar del agente reflex}]
+def actuar(self, intencion: str) -> str:
+    if intencion == "saludo":
+        return "Hola, soy un agente reflex simple. Puedes saludarme, pedirme la hora o despedirte."
+    elif intencion == "consulta_hora":
+        hora_actual = datetime.now().strftime("%H:%M")
+        return f"La hora actual del sistema es {hora_actual}."
+    elif intencion == "despedida":
+        return "Hasta luego. Gracias por usar el agente reflex."
+    else:
+        return "No reconozco esa intencion. Intenta con un saludo, una consulta de hora o una despedida."
+\end{lstlisting}
+
+Esta parte corresponde a la accion. El agente no inventa respuestas nuevas, sino que selecciona una frase predeterminada dependiendo de la intencion.
+
+\subsection{Codigo completo}
+
+El archivo principal del proyecto es \texttt{agente.py}. A continuacion se muestra el codigo completo usado en la actividad.
+
+\lstinputlisting[caption={Archivo agente.py completo}]{agente.py}
+
+% =========================================================
+\section{Evidencias de ejecucion}
+% =========================================================
+
+\subsection{Version de Python}
+
+El programa fue desarrollado para Python 3.11 o superior. Para verificar la version se uso el siguiente comando:
+
+\begin{lstlisting}[language={},caption={Comando para verificar version de Python}]
+python --version
+\end{lstlisting}
+
+\lstinputlisting[language={},caption={Salida de version de Python}]{evidencias/version_python.txt}
+
+\InsertarCaptura{evidencias/captura_version_python.png}{0.80}{Version de Python utilizada}
+
+\subsection{Ejecucion del agente en consola}
+
+El programa se ejecuta con el siguiente comando:
+
+\begin{lstlisting}[language={},caption={Comando de ejecucion del agente}]
+python agente.py
+\end{lstlisting}
+
+En la siguiente evidencia se muestra una sesion real con distintas entradas: saludo, consulta de hora, entrada desconocida y despedida.
+
+\lstinputlisting[language={},caption={Registro de una sesion real con el agente}]{evidencias/registro_sesion.txt}
+
+\InsertarCaptura{evidencias/captura_sesion_agente.png}{0.95}{Sesion real de interaccion con el agente}
+
+\subsection{Pruebas con pytest}
+
+Para verificar el funcionamiento del agente se agregaron pruebas en el archivo \texttt{test\_agente.py}. Las pruebas revisan la normalizacion del texto y la clasificacion de intenciones.
+
+\lstinputlisting[caption={Archivo test\_agente.py}]{test_agente.py}
+
+Las pruebas se ejecutan con el siguiente comando:
+
+\begin{lstlisting}[language={},caption={Comando para ejecutar pruebas}]
+pytest -q
+\end{lstlisting}
+
+\lstinputlisting[language={},caption={Resultado de las pruebas con pytest}]{evidencias/resultado_pytest.txt}
+
+\InsertarCaptura{evidencias/captura_pytest.png}{0.80}{Ejecucion correcta de pruebas con pytest}
+
+% =========================================================
+\section{Repositorio del proyecto}
+% =========================================================
+
+El codigo completo, las pruebas, la bitacora, la reflexion y las evidencias se encuentran en el siguiente repositorio:
+
+\begin{center}
+\fbox{\parbox{0.88\textwidth}{
+\centering
+\textbf{Enlace al repositorio:}\\[1mm]
+\url{\Repositorio}
+}}
+\end{center}
+
+\InsertarCaptura{evidencias/captura_repositorio.png}{0.95}{Repositorio con agente.py, test\_agente.py y evidencias}
+
+% =========================================================
+\section{Bitacora de iteraciones con Codex}
+% =========================================================
+
+\subsection{Iteracion 1}
+
+\textbf{Prompt enviado:}
+
+\begin{quote}
+Crea un agente reflex en Python 3.11 que tenga una clase SimpleAgent. El agente debe recibir preguntas del usuario, normalizar la entrada, clasificar la intencion con reglas if/elif/else y responder frases predeterminadas. Debe reconocer saludo, consulta de hora, despedida y tener un caso por defecto.
+\end{quote}
+
+\textbf{Que devolvio Codex:}
+
+Codex propuso una clase con metodos para recibir texto, clasificarlo y responder. Tambien incluyo un bucle de consola sencillo para interactuar con el usuario.
+
+\textbf{Que se conservo, cambio o descarto:}
+
+Se conservo la idea de separar el agente en metodos diferentes. Se cambio la normalizacion para eliminar acentos y espacios extra, porque una entrada como ``que hora es'' con acento deberia funcionar igual. Se descarto una version donde toda la logica estaba dentro del bucle, porque era mas dificil de explicar y probar.
+
+\textbf{Justificacion:}
+
+Separar percibir, decidir y actuar hace que el codigo sea mas claro y permite relacionarlo directamente con el ciclo PRAR revisado en clase.
+
+\subsection{Iteracion 2}
+
+\textbf{Prompt enviado:}
+
+\begin{quote}
+Mejora el agente para que tenga docstrings, comentarios claros, pruebas con pytest y una mejor estructura para explicar las etapas percibir, decidir y actuar en un reporte academico.
+\end{quote}
+
+\textbf{Que devolvio Codex:}
+
+Codex agrego docstrings, una funcion principal y ejemplos de pruebas para verificar saludo, hora, despedida y entrada desconocida.
+
+\textbf{Que se conservo, cambio o descarto:}
+
+Se conservaron las pruebas basicas con pytest. Se cambiaron algunos nombres para que fueran mas claros en espanol, como \texttt{percepcion} e \texttt{intencion}. Se descartaron pruebas que dependian de una hora exacta, porque la hora cambia cada vez que se ejecuta el programa.
+
+\textbf{Justificacion:}
+
+Las pruebas no deben depender de datos cambiantes. Por eso se valida que la intencion de hora se detecte correctamente, sin exigir una hora fija.
+
+\subsection{Evidencia de codigo antes y despues de la mejora}
+
+\textbf{Antes de la mejora:}
+
+\begin{lstlisting}[caption={Version inicial simplificada}]
+def decidir(texto):
+    texto = texto.lower()
+
+    if "hola" in texto:
+        return "saludo"
+    elif "hora" in texto:
+        return "consulta_hora"
+    elif "adios" in texto:
+        return "despedida"
+    else:
+        return "desconocida"
+\end{lstlisting}
+
+\textbf{Despues de la mejora:}
+
+\begin{lstlisting}[caption={Version mejorada con normalizacion y clase}]
+class SimpleAgent:
+    def percibir(self, entrada_usuario: str) -> str:
+        texto = entrada_usuario.strip().lower()
+        texto = unicodedata.normalize("NFD", texto)
+        texto = "".join(
+            caracter for caracter in texto
+            if unicodedata.category(caracter) != "Mn"
+        )
+        texto = re.sub(r"\s+", " ", texto)
+        return texto
+\end{lstlisting}
+
+La mejora principal fue separar el codigo en una clase y agregar una etapa de percepcion mas completa. Esto permite que el agente reconozca mejor variaciones sencillas en la forma de escribir del usuario.
+
+\subsection{Error, omision o mejora detectada}
+
+Una mejora detectada fue que la primera version no eliminaba acentos. Por eso, si el usuario escribia ``que hora es'' con acento, el programa podia fallar si la regla esperaba una version sin acento. La version final normaliza acentos con \texttt{unicodedata}.
+
+Otra omision fue que la respuesta inicial de Codex no incluia pruebas. Se agrego \texttt{test\_agente.py} porque la actividad pide al menos una prueba ejecutable con \texttt{pytest}.
+
+% =========================================================
+\section{Argumentacion sobre el grado de autonomia}
+% =========================================================
+
+El agente desarrollado tiene un grado de autonomia bajo. Puede recibir una entrada del usuario, procesarla y responder sin que una persona seleccione manualmente la respuesta. Sin embargo, su comportamiento depende totalmente de reglas fijas escritas en el codigo.
+
+El agente no tiene memoria entre turnos. Esto significa que no recuerda lo que el usuario dijo antes. Si el usuario escribe ``y ahora?'' despues de preguntar la hora, el agente no puede relacionar esa nueva entrada con la conversacion anterior. Tampoco tiene contexto sobre el usuario, sobre el objetivo de la conversacion ni sobre situaciones pasadas.
+
+Ademas, el agente no planea. Solo clasifica una entrada y responde. No divide problemas en pasos, no compara varias soluciones y no puede decidir usar una herramienta externa. Tampoco reflexiona sobre sus errores, porque no revisa si su respuesta fue correcta ni aprende de las entradas que no entendio.
+
+Por estas razones, el agente se encuentra en el extremo bajo del espectro de autonomia. Es mas autonomo que un script completamente fijo, porque decide entre varias respuestas posibles segun la entrada. Pero sigue siendo determinista, sin memoria y sin aprendizaje.
+
+Para aumentar su autonomia se podria agregar memoria de conversacion, herramientas externas como una API de clima o calendario, reglas mas amplias o incluso un modelo de lenguaje. Tambien se podria incluir una etapa de reflexion para revisar respuestas y mejorar cuando una entrada no sea reconocida. Aun asi, mientras dependa solo de reglas \texttt{if/elif/else}, su autonomia seguira siendo limitada.
+
+% =========================================================
+\section{Conclusiones}
+% =========================================================
+
+En esta actividad se comprendio que un agente reflex es una forma sencilla de representar un sistema que percibe, decide y actua. Aunque sus decisiones son basicas, permite observar la diferencia entre un script completamente fijo y un programa que selecciona una respuesta segun la entrada del usuario.
+
+Tambien se observo la importancia de separar el codigo en funciones. El metodo \texttt{percibir} prepara la entrada, \texttt{decidir} clasifica la intencion y \texttt{actuar} genera la respuesta. Esta estructura ayuda a entender el codigo, probarlo con \texttt{pytest} y relacionarlo con el ciclo PRAR.
+
+Finalmente, Codex fue util para generar una primera version y proponer mejoras, pero fue necesario revisar el codigo, detectar omisiones, agregar pruebas y justificar las decisiones. Por eso, la herramienta apoya el desarrollo, pero la comprension y validacion siguen siendo responsabilidad del estudiante.
+
+\end{document}
